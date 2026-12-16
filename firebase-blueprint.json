@@ -1,0 +1,252 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and workspace preferences stored under users/{userId}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User verified email address.",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "light"],
+          "description": "Preferred UI theme."
+        },
+        "rgbEffects": {
+          "type": "string",
+          "enum": ["full", "subtle", "off"],
+          "description": "Preferred RGB ambient glow level."
+        },
+        "preferredModel": {
+          "type": "string",
+          "enum": ["core", "swift", "titan"],
+          "description": "Default VEXORA model tier."
+        },
+        "voiceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Selected neural or browser TTS voice."
+        },
+        "speechSpeed": {
+          "type": "number",
+          "description": "TTS playback speed multiplier between 0.5 and 2.0."
+        },
+        "autoSpeak": {
+          "type": "boolean",
+          "description": "Whether AI replies are spoken automatically."
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Preferred response and speech language."
+        },
+        "memoryEnabled": {
+          "type": "boolean",
+          "description": "Whether saved memories are injected into prompts."
+        },
+        "ecoMode": {
+          "type": "boolean",
+          "description": "Whether Eco / Low-TPM free-tier saver mode is active."
+        },
+        "quickAnswerDefault": {
+          "type": "boolean",
+          "description": "Whether Quick Answer mode is active by default."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "theme",
+        "rgbEffects",
+        "preferredModel",
+        "voiceName",
+        "speechSpeed",
+        "autoSpeak",
+        "language",
+        "memoryEnabled",
+        "ecoMode",
+        "quickAnswerDefault",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ConversationDoc": {
+      "title": "ConversationDoc",
+      "description": "Metadata for a single VEXORA chat thread.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "modelId": {
+          "type": "string",
+          "enum": ["core", "swift", "titan"]
+        },
+        "messageCount": {
+          "type": "integer"
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "modelId",
+        "messageCount",
+        "lastMessagePreview",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MessageDoc": {
+      "title": "MessageDoc",
+      "description": "Individual user or assistant turn within a conversation.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "modelId": {
+          "type": "string",
+          "enum": ["core", "swift", "titan"]
+        },
+        "usedWebSearch": {
+          "type": "boolean"
+        },
+        "quickAnswerMode": {
+          "type": "boolean"
+        },
+        "isError": {
+          "type": "boolean"
+        },
+        "attachmentNames": {
+          "type": "array"
+        },
+        "sourceTitles": {
+          "type": "array"
+        },
+        "sourceUris": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "conversationId",
+        "role",
+        "content",
+        "createdAt"
+      ]
+    },
+    "MemoryDoc": {
+      "title": "MemoryDoc",
+      "description": "User-approved preference stored in VEXORA conversation memory.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and private settings for signed-in users."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/ConversationDoc" },
+      "description": "User-owned conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/MessageDoc" },
+      "description": "Ordered messages belonging to a conversation thread."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryDoc" },
+      "description": "User-approved memory preferences."
+    }
+  }
+}

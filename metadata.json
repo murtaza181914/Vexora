@@ -1,0 +1,6 @@
+{
+  "name": "VEXORA AI",
+  "description": "INTELLIGENCE WITHOUT LIMITS. One AI. Infinite Possibilities. Next-generation AI assistant with 3D holographic core, multi-model intelligence, voice mode, and AI tools.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

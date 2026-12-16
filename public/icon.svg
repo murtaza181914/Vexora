@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgMain" x1="20" y1="490" x2="492" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B36" />
+      <stop offset="48%" stop-color="#172A85" />
+      <stop offset="100%" stop-color="#8B24DC" />
+    </linearGradient>
+    <radialGradient id="centerGlow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.28" />
+      <stop offset="65%" stop-color="#1D4ED8" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#070B36" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="cyanEdge" x1="80" y1="100" x2="432" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A5F3FC" />
+      <stop offset="45%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+    <linearGradient id="diamondFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A5F3FC" />
+      <stop offset="55%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bgMain)" />
+  <rect width="512" height="512" fill="url(#centerGlow)" />
+
+  <!-- Subtle circuit traces -->
+  <g stroke="#93C5FD" stroke-opacity="0.24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 12V68L135 93" />
+    <path d="M214 12V80L256 122" />
+    <path d="M300 12V62L272 90" />
+    <path d="M362 12V55L408 101" />
+    <path d="M12 192H54L88 226" />
+    <path d="M12 318H56L92 282" />
+    <path d="M500 184H454L418 220" />
+    <path d="M500 302H448L406 344" />
+    <path d="M168 500V434L202 400" />
+    <path d="M256 500V422" />
+    <path d="M338 500V438L304 404" />
+    <circle cx="132" cy="96" r="4.5" fill="#0B1650" />
+    <circle cx="268" cy="94" r="4.5" fill="#0B1650" />
+    <circle cx="92" cy="230" r="4.5" fill="#0B1650" />
+    <circle cx="414" cy="224" r="4.5" fill="#0B1650" />
+    <circle cx="256" cy="422" r="4.5" fill="#0B1650" />
+  </g>
+
+  <!-- Faceted glowing V emblem -->
+  <g filter="url(#glow)" stroke="url(#cyanEdge)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path
+      d="M66 106H172L256 266L340 106H446L304 412H208L66 106Z"
+      fill="#152B7E"
+      fill-opacity="0.72"
+    />
+    <!-- Inner crystalline facet lines -->
+    <path d="M66 106L128 152L172 106" />
+    <path d="M128 152L152 214L232 314" />
+    <path d="M152 214L126 244L208 412" />
+    <path d="M446 106L382 148L340 106" />
+    <path d="M382 148L348 212L218 412" />
+    <path d="M276 346L344 268L382 222" />
+    <!-- Left & Right crystal diamond cores -->
+    <polygon points="184,244 205,274 198,316 175,286" fill="url(#diamondFill)" stroke-width="5" />
+    <polygon points="336,158 358,188 336,232 318,200" fill="url(#diamondFill)" stroke-width="5" />
+  </g>
+</svg>

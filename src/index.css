@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@keyframes vexora-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes vexora-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vexora-wave {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.vexora-shimmer-text {
+  background: linear-gradient(
+    90deg,
+    rgba(34, 211, 238, 0.75) 0%,
+    rgba(96, 165, 250, 1) 35%,
+    rgba(167, 139, 250, 1) 65%,
+    rgba(34, 211, 238, 0.75) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: vexora-shimmer 2.2s linear infinite;
+}
+
+.vexora-orbit-spin {
+  animation: vexora-orbit 2.4s linear infinite;
+}
+
+.vexora-wave-bar {
+  animation: vexora-wave 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vexora-shimmer-text,
+  .vexora-orbit-spin,
+  .vexora-wave-bar {
+    animation: none;
+  }
+}
+
+/* Custom clean scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.45);
+}
+
+/* Markdown prose inside chat bubbles */
+.vexora-markdown {
+  line-height: 1.68;
+  font-size: 0.95rem;
+}
+
+.vexora-markdown p {
+  margin-bottom: 0.75rem;
+}
+
+.vexora-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.vexora-markdown h1,
+.vexora-markdown h2,
+.vexora-markdown h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin-top: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.vexora-markdown h1 { font-size: 1.35rem; }
+.vexora-markdown h2 { font-size: 1.15rem; }
+.vexora-markdown h3 { font-size: 1.02rem; }
+
+.vexora-markdown ul,
+.vexora-markdown ol {
+  margin: 0.5rem 0 0.75rem 1.25rem;
+}
+
+.vexora-markdown ul { list-style-type: disc; }
+.vexora-markdown ol { list-style-type: decimal; }
+
+.vexora-markdown li {
+  margin-bottom: 0.3rem;
+}
+
+.vexora-markdown blockquote {
+  border-left: 2px solid rgba(34, 211, 238, 0.45);
+  padding-left: 0.875rem;
+  margin: 0.75rem 0;
+  opacity: 0.9;
+}
+
+.vexora-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+
+.vexora-markdown th,
+.vexora-markdown td {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+.vexora-markdown a {
+  color: #22d3ee;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:not(.dark) .vexora-markdown a {
+  color: #0284c7;
+}
